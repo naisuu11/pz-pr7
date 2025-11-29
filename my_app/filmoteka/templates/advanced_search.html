@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Расширенный поиск фильмов</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.24.2/dist/css/uikit.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.24.2/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.24.2/dist/js/uikit-icons.min.js"></script>
+</head>
+<body>
+
+<div class="uk-container uk-margin-large-top">
+
+    <h2>Расширенный поиск фильмов</h2>
+
+    <form method="get" class="uk-form-stacked uk-margin-large-bottom">
+        <div class="uk-margin">
+            <label class="uk-form-label" for="genre">Жанр</label>
+            <div class="uk-form-controls">
+                <input class="uk-input" id="genre" type="text" name="genre" placeholder="Например: драма, комедия" value="{{ genre_filter }}">
+            </div>
+        </div>
+
+        <div class="uk-margin">
+            <label class="uk-form-label" for="year_min">Год выхода (от)</label>
+            <div class="uk-form-controls">
+                <input class="uk-input" id="year_min" type="number" name="year_min" min="1900" max="2025" value="{{ year_min }}">
+            </div>
+        </div>
+
+        <div class="uk-margin">
+            <label class="uk-form-label" for="year_max">Год выхода (до)</label>
+            <div class="uk-form-controls">
+                <input class="uk-input" id="year_max" type="number" name="year_max" min="1900" max="2025" value="{{ year_max }}">
+            </div>
+        </div>
+
+        <div class="uk-margin">
+            <label class="uk-form-label" for="rating_min">Рейтинг (от)</label>
+            <div class="uk-form-controls">
+                <input class="uk-input" id="rating_min" type="number" step="0.1" min="0" max="10" name="rating_min" value="{{ rating_min }}">
+            </div>
+        </div>
+
+        <div class="uk-margin">
+            <label class="uk-form-label" for="rating_max">Рейтинг (до)</label>
+            <div class="uk-form-controls">
+                <input class="uk-input" id="rating_max" type="number" step="0.1" min="0" max="10" name="rating_max" value="{{ rating_max }}">
+            </div>
+        </div>
+
+        <button class="uk-button uk-button-primary" type="submit">Применить фильтры</button>
+    </form>
+
+    <div class="uk-grid-small uk-child-width-1-2@s uk-child-width-1-3@m uk-child-width-1-4@l uk-grid-match" uk-grid>
+        {% for film in films %}
+            <div>
+                <div class="uk-card uk-card-default uk-card-hover uk-card-body">
+                    <h3 class="uk-card-title">{{ film.title }}</h3>
+                    <p><strong>Режиссер:</strong> {{ film.director }}</p>
+                    <p><strong>Жанр:</strong> {{ film.genre }}</p>
+                    <p><strong>Год:</strong> {{ film.release_year }}</p>
+                    <p><strong>Рейтинг:</strong> {{ film.rating }}/10</p>
+                    <p><strong>Длительность:</strong> {{ film.duration }} мин</p>
+                </div>
+            </div>
+        {% empty %}
+            <div class="uk-width-1-1">
+                <div class="uk-card uk-card-default uk-card-body">
+                    <p>Фильмы не найдены.</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'film_list' %}" class="uk-button uk-button-default uk-margin-top">Назад к списку всех фильмов</a>
+
+</div>
+
+</body>
+</html>
